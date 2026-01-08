@@ -297,7 +297,11 @@ This priority system allows features like "Upload as Text" to work without requi
 ### Overview
 
   - `disabled`
-      - Whether file handling is disabled for the endpoint.
+      - Whether all file handling is disabled for the endpoint.
+  - `disableProviderUpload`
+      - Blocks only uploads that go directly to the model provider (e.g., OpenAI Assistants, Responses API) while keeping other upload modes available.
+  - `disableTextUpload`
+      - Blocks only “Upload as Text” / OCR uploads that turn files into prompt context while keeping provider uploads available.
   - `fileLimit`
       - The maximum number of files allowed per upload request.
   - `fileSizeLimit`
@@ -317,9 +321,41 @@ This priority system allows features like "Upload as Text" to work without requi
 
 **Default:** `false`
 
+> When `disabled: true`, LibreChat also forces `disableProviderUpload: true`, `disableTextUpload: true`, and zeroes the limits for that endpoint.
+
 ```yaml filename="fileConfig / endpoints / {endpoint_record} / disabled"
 openAI:
   disabled: true
+```
+
+## disableProviderUpload
+
+<OptionTable
+  options={[
+    ['disableProviderUpload', 'Boolean', 'Blocks uploads that are sent to the model/provider (e.g., Assistants file search, Responses API uploads).', 'Set to `true` to keep “Upload as Text” / OCR available while blocking provider-bound uploads.'],
+  ]}
+/>
+
+**Default:** `false`
+
+```yaml filename="fileConfig / endpoints / {endpoint_record} / disableProviderUpload"
+openAI:
+  disableProviderUpload: true
+```
+
+## disableTextUpload
+
+<OptionTable
+  options={[
+    ['disableTextUpload', 'Boolean', 'Blocks “Upload as Text” / OCR uploads that convert files into prompt context.', 'Set to `true` to allow provider uploads but disallow text/OCR uploads for this endpoint.'],
+  ]}
+/>
+
+**Default:** `false`
+
+```yaml filename="fileConfig / endpoints / {endpoint_record} / disableTextUpload"
+default:
+  disableTextUpload: true
 ```
 
 ## fileLimit
